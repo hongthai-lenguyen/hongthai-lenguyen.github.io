@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Inter, -apple-system, Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Integrated wet-lab and computational single-cell workflow</title>
+  <desc id="d">Five stages: clinical sample, cell isolation and viability control, single-cell library preparation, sequencing and quality control, and integrative analysis. The first three are wet-lab stages and the last two are computational; analysis results feed back into experimental design.</desc>
+  <style>
+    .box{fill:#ffffff;stroke:#c8ccd4;stroke-width:1.2}
+    .wet{fill:#3c7a4c}.dry{fill:#2f5d8a}
+    .h{font-size:15px;font-weight:600;fill:#0f1b2d}
+    .s{font-size:12px;fill:#5c6678}
+    .k{font-size:11px;font-weight:700;letter-spacing:1.4px}
+    .ar{stroke:#8a93a3;stroke-width:1.5;fill:none}
+    @media (prefers-color-scheme: dark){.box{fill:#121b2b;stroke:#2c3a52}.h{fill:#e8ecf3}.s{fill:#93a0b5}.wet{fill:#80bb8d}.dry{fill:#7fa8d6}}
+  </style>
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a93a3"/></marker></defs>
+  <text x="30" y="34" class="k wet">WET LAB</text>
+  <text x="586" y="34" class="k dry">COMPUTATIONAL</text>
+  <g>
+    <rect class="box" x="20" y="56" width="168" height="120" rx="10"/>
+    <text x="36" y="90" class="h">1 · Sample</text>
+    <text x="36" y="114" class="s">Blood, CSF or PBMC</text>
+    <text x="36" y="132" class="s">from clinical cohorts</text>
+    <rect class="box" x="206" y="56" width="168" height="120" rx="10"/>
+    <text x="222" y="90" class="h">2 · Cell handling</text>
+    <text x="222" y="114" class="s">Viability control,</text>
+    <text x="222" y="132" class="s">fresh or fixed (Flex)</text>
+    <rect class="box" x="392" y="56" width="168" height="120" rx="10"/>
+    <text x="408" y="90" class="h">3 · Libraries</text>
+    <text x="408" y="114" class="s">10x 3′ GEX, 5′ V(D)J</text>
+    <text x="408" y="132" class="s">or fixed-RNA profiling</text>
+    <rect class="box" x="578" y="56" width="168" height="120" rx="10"/>
+    <text x="594" y="90" class="h">4 · Processing</text>
+    <text x="594" y="114" class="s">Alignment, QC,</text>
+    <text x="594" y="132" class="s">ambient-RNA, doublets</text>
+    <rect class="box" x="764" y="56" width="176" height="120" rx="10"/>
+    <text x="780" y="90" class="h">5 · Analysis</text>
+    <text x="780" y="114" class="s">Integration, annotation,</text>
+    <text x="780" y="132" class="s">regulons, multi-omics</text>
+  </g>
+  <path class="ar" d="M188 116h16" marker-end="url(#m)"/>
+  <path class="ar" d="M374 116h16" marker-end="url(#m)"/>
+  <path class="ar" d="M560 116h16" marker-end="url(#m)"/>
+  <path class="ar" d="M746 116h16" marker-end="url(#m)"/>
+  <path class="ar" d="M852 176v58H104v-56" stroke-dasharray="5 5" marker-end="url(#m)"/>
+  <text x="400" y="258" class="s">Analysis findings inform the next experimental design</text>
+</svg>

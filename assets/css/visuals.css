@@ -1,0 +1,123 @@
+/* ==========================================================================
+   visuals.css — animated scientific illustrations and the showcase slider
+   All scenes are original SVG drawn for this site. Motion stops when the
+   visitor prefers reduced motion or when a scene is off screen.
+   ========================================================================== */
+
+.scene { width: 100%; height: auto; display: block; overflow: visible; }
+.scene * { transform-box: fill-box; transform-origin: center; }
+.scene.is-paused *, .scene.is-paused { animation-play-state: paused !important; }
+.sc-grid { fill: var(--line-strong); opacity: .55; }
+.sc-label { font: 600 13px var(--font-sans); fill: var(--ink-2); letter-spacing: .02em; }
+.sc-axis { stroke: var(--line-strong); stroke-width: 1.2; fill: none; }
+.sc-axis-t { font: 500 11px var(--font-mono); fill: var(--muted); }
+
+/* --- Scene A: T cell and tumour cell --- */
+.sc-tumour-body { fill: color-mix(in srgb, var(--rose) 16%, var(--bg-elev)); stroke: var(--rose); stroke-width: 2; }
+.sc-tumour-nuc { fill: color-mix(in srgb, var(--rose) 38%, var(--bg-elev)); }
+.sc-organelle { fill: color-mix(in srgb, var(--rose) 55%, transparent); }
+.sc-bleb { fill: color-mix(in srgb, var(--rose) 22%, var(--bg-elev)); stroke: var(--rose); stroke-width: 1.5; opacity: 0; animation: bleb 9s ease-in-out infinite; animation-delay: calc(var(--i) * .15s); }
+.sc-tumour { animation: tumour 9s ease-in-out infinite; }
+.sc-tcell-body { fill: color-mix(in srgb, var(--teal) 16%, var(--bg-elev)); stroke: var(--teal); stroke-width: 2; }
+.sc-tcell-nuc { fill: color-mix(in srgb, var(--teal) 40%, var(--bg-elev)); }
+.sc-tcr { stroke: var(--teal); stroke-width: 2.4; stroke-linecap: round; }
+.sc-tcell, .sc-move-label { transform-box: view-box; transform-origin: 0 0; animation: tcell 9s cubic-bezier(.45,0,.3,1) infinite; }
+.sc-granule { fill: var(--amber); animation: granule 9s ease-in infinite; animation-delay: calc(var(--i) * .12s); }
+.sc-flash { fill: none; stroke: var(--amber); stroke-width: 3; opacity: 0; animation: flash 9s ease-out infinite; }
+@keyframes tcell { 0%, 6% { transform: translateX(0); } 36%, 84% { transform: translateX(150px); } 100% { transform: translateX(0); } }
+@keyframes granule { 0%, 40% { transform: translate(0, 0); opacity: 1; } 58% { transform: translate(210px, -6px); opacity: 1; } 64%, 100% { transform: translate(230px, 0); opacity: 0; } }
+@keyframes flash { 0%, 36% { opacity: 0; transform: scale(.4); } 42% { opacity: .9; transform: scale(1); } 54%, 100% { opacity: 0; transform: scale(2.2); } }
+@keyframes tumour { 0% { transform: rotate(0) scale(1); opacity: 1; } 25% { transform: rotate(2deg) scale(1.02); } 55% { transform: rotate(-1deg) scale(1); opacity: 1; } 72%, 86% { transform: rotate(0) scale(.86); opacity: .55; } 100% { transform: rotate(0) scale(1); opacity: 1; } }
+@keyframes bleb { 0%, 60% { opacity: 0; transform: scale(.2); } 70%, 86% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0; transform: scale(.2); } }
+
+/* --- Scene B: macrophage and mycobacteria --- */
+.sc-mac-body { fill: color-mix(in srgb, var(--blue) 14%, var(--bg-elev)); stroke: var(--blue); stroke-width: 2; }
+.sc-mac-nuc { fill: color-mix(in srgb, var(--blue) 34%, var(--bg-elev)); animation: drift 9s ease-in-out infinite; }
+.sc-phagosome { fill: none; stroke: color-mix(in srgb, var(--green) 70%, transparent); stroke-width: 2; stroke-dasharray: 4 4; animation: phago 10s linear infinite; animation-delay: calc(var(--i) * -5s); }
+.sc-rod-body { fill: color-mix(in srgb, var(--green) 38%, var(--bg-elev)); stroke: var(--green); stroke-width: 1.6; }
+.sc-rod { transform-box: view-box; transform-origin: 0 0; animation: rod 10s cubic-bezier(.4,0,.2,1) infinite; animation-delay: calc(var(--i) * -2.5s); }
+.sc-free { animation: wiggle 3.2s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.7s); }
+@keyframes rod { 0% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } 8% { opacity: 1; } 50% { transform: translate(calc(var(--dx) * .25), calc(var(--dy) * .25)) rotate(0); } 62%, 80% { transform: translate(0, 0) rotate(0) scale(.7); opacity: 1; } 92%, 100% { transform: translate(0, 0) scale(.4); opacity: 0; } }
+@keyframes wiggle { from { transform: translate(0, 0) rotate(-8deg); } to { transform: translate(6px, -4px) rotate(8deg); } }
+@keyframes phago { 0% { transform: rotate(0); opacity: .4; } 50% { opacity: 1; } 100% { transform: rotate(360deg); opacity: .4; } }
+@keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(6px, 4px); } }
+
+/* --- Scene C: single-cell embedding --- */
+.sc-dot { fill: var(--c); opacity: .9; animation: settle 10s cubic-bezier(.5,0,.2,1) infinite; animation-delay: calc(var(--j) * 70ms); }
+.sc-cl { opacity: 0; animation: cl 10s ease infinite; animation-delay: calc(var(--k) * 120ms); }
+@keyframes settle { 0%, 6% { transform: translate(var(--dx), var(--dy)); fill: var(--muted); opacity: .45; } 42%, 84% { transform: translate(0, 0); fill: var(--c); opacity: .95; } 100% { transform: translate(var(--dx), var(--dy)); fill: var(--muted); opacity: .45; } }
+@keyframes cl { 0%, 44% { opacity: 0; transform: translateY(6px); } 52%, 82% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; } }
+
+/* --- Scene D: terminal --- */
+.sc-term { fill: #0f1b2d; stroke: rgba(255,255,255,.08); }
+.sc-term-bar { fill: #17243a; }
+.sc-term-title { font: 500 11px var(--font-mono); fill: #8fa0bb; }
+.sc-code { font: 12px var(--font-mono); fill: #dfe6f1; white-space: pre; }
+.sc-code-c { fill: #7f8ea6; font-style: italic; }
+.sc-code-o { fill: #7cc48a; }
+.sc-type { fill: #0f1b2d; transform-origin: 100% 50%; }
+.sc-caret { fill: #7fdccf; animation: caret 1s steps(1) infinite; }
+.sc-bar { fill: color-mix(in srgb, var(--teal) 70%, transparent); transform-origin: 50% 100%; animation: bar 12s cubic-bezier(.3,0,.2,1) infinite; animation-delay: calc(var(--i) * .12s); }
+@keyframes caret { 50% { opacity: 0; } }
+@keyframes bar { 0%, 4% { transform: scaleY(0); } 30%, 88% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+.sc-type[style*="--i:0;"] { animation: type0 12s steps(22) infinite; }
+@keyframes type0 { 0%, 2% { transform: scaleX(1); } 11%, 92% { transform: scaleX(0); } 96%, 100% { transform: scaleX(1); } }
+.sc-type[style*="--i:1;"] { animation: type1 12s steps(22) infinite; }
+@keyframes type1 { 0%, 12% { transform: scaleX(1); } 21%, 92% { transform: scaleX(0); } 96%, 100% { transform: scaleX(1); } }
+.sc-type[style*="--i:2;"] { animation: type2 12s steps(22) infinite; }
+@keyframes type2 { 0%, 22% { transform: scaleX(1); } 31%, 92% { transform: scaleX(0); } 96%, 100% { transform: scaleX(1); } }
+.sc-type[style*="--i:3;"] { animation: type3 12s steps(22) infinite; }
+@keyframes type3 { 0%, 32% { transform: scaleX(1); } 41%, 92% { transform: scaleX(0); } 96%, 100% { transform: scaleX(1); } }
+.sc-type[style*="--i:4;"] { animation: type4 12s steps(22) infinite; }
+@keyframes type4 { 0%, 42% { transform: scaleX(1); } 51%, 92% { transform: scaleX(0); } 96%, 100% { transform: scaleX(1); } }
+.sc-type[style*="--i:5;"] { animation: type5 12s steps(22) infinite; }
+@keyframes type5 { 0%, 52% { transform: scaleX(1); } 61%, 92% { transform: scaleX(0); } 96%, 100% { transform: scaleX(1); } }
+.sc-type[style*="--i:6;"] { animation: type6 12s steps(22) infinite; }
+@keyframes type6 { 0%, 62% { transform: scaleX(1); } 71%, 92% { transform: scaleX(0); } 96%, 100% { transform: scaleX(1); } }
+
+/* ---------- Showcase slider ---------- */
+.showcase { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--line); background: linear-gradient(180deg, var(--bg) 0%, var(--bg-sunk) 100%); overflow: hidden; }
+.slider { position: relative; }
+.slider-viewport { overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--bg-elev); box-shadow: var(--shadow); }
+.slider-track { display: flex; transition: transform .8s cubic-bezier(.7,0,.2,1); will-change: transform; }
+.no-js .slider-track { overflow-x: auto; scroll-snap-type: x mandatory; }
+.slide { flex: 0 0 100%; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); min-height: 380px; scroll-snap-align: start; }
+@media (max-width: 860px) { .slide { grid-template-columns: 1fr; } }
+.slide-stage { position: relative; padding: 24px; display: grid; place-items: center; background:
+  radial-gradient(70% 80% at 30% 40%, color-mix(in srgb, var(--c, var(--teal)) 10%, transparent), transparent 70%); border-right: 1px solid var(--line); }
+@media (max-width: 860px) { .slide-stage { border-right: 0; border-bottom: 1px solid var(--line); } }
+.slide-copy { padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.slide-copy .idx { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); }
+.slide-copy h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 0; }
+.slide-copy p { margin: 0; color: var(--ink-2); }
+.slide-copy .copy-anim > * { opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease; }
+.slide.is-current .copy-anim > * { opacity: 1; transform: none; }
+.slide.is-current .copy-anim > *:nth-child(2) { transition-delay: .08s; }
+.slide.is-current .copy-anim > *:nth-child(3) { transition-delay: .16s; }
+.slide.is-current .copy-anim > *:nth-child(4) { transition-delay: .24s; }
+.no-js .slide-copy .copy-anim > * { opacity: 1; transform: none; }
+.slider-ui { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; flex-wrap: wrap; }
+.slider-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.slider-tab { font: inherit; font-size: .84rem; text-align: left; cursor: pointer; border: 1px solid var(--line); background: var(--bg-elev); color: var(--ink-2); border-radius: 8px; padding: 8px 12px 10px; position: relative; overflow: hidden; min-width: 128px; }
+.slider-tab .n { display: block; font-family: var(--font-mono); font-size: .72rem; color: var(--muted); }
+.slider-tab[aria-selected="true"] { color: var(--ink); border-color: var(--line-strong); }
+.slider-tab .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+.slider-tab[aria-selected="true"] .bar { transform: scaleX(1); }
+.slider.is-playing .slider-tab[aria-selected="true"] .bar { animation: progress var(--dur, 8s) linear forwards; }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.slider-nav { display: flex; gap: 6px; }
+.slider-nav svg { width: 18px; height: 18px; }
+.scene-note { font-size: .8rem; color: var(--muted); margin-top: 10px; }
+
+/* small floating scene used on sub pages */
+.scene-card { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-elev); padding: 12px; box-shadow: var(--shadow); }
+.page-head-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (max-width: 900px) { .page-head-grid { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .slider-track, .slider-tab .bar { animation: none !important; transition: none !important; }
+  .sc-dot { transform: none; fill: var(--c); }
+  .sc-cl, .sc-bleb { opacity: 1; }
+  .sc-type { transform: scaleX(0); }
+  .sc-rod { transform: none; }
+}

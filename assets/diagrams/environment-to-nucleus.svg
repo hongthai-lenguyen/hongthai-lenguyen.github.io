@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" font-family="Inter, -apple-system, Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Environment-to-Nucleus framework</title>
+  <desc id="d">Conceptual framework linking serum LC-MS metabolomics with PBMC single-cell RNA-seq: systemic metabolites, cellular sensing, transcriptional regulation, and candidate host-directed therapy targets.</desc>
+  <style>
+    .box{fill:#ffffff;stroke:#c8ccd4;stroke-width:1.2}
+    .h{font-size:15px;font-weight:600;fill:#0f1b2d}.s{font-size:12px;fill:#5c6678}
+    .ar{stroke:#8a93a3;stroke-width:1.5;fill:none}
+    .c1{fill:#8a6a2a}.c2{fill:#1d7272}.c3{fill:#2f5d8a}.c4{fill:#3c7a4c}
+    @media (prefers-color-scheme: dark){.box{fill:#121b2b;stroke:#2c3a52}.h{fill:#e8ecf3}.s{fill:#93a0b5}.c1{fill:#d2b16e}.c2{fill:#5fbcb3}.c3{fill:#7fa8d6}.c4{fill:#80bb8d}}
+  </style>
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a93a3"/></marker></defs>
+  <g>
+    <rect class="box" x="20" y="60" width="204" height="130" rx="10"/><circle class="c1" cx="44" cy="88" r="6"/>
+    <text x="58" y="93" class="h">Environment</text><text x="40" y="124" class="s">Serum LC-MS</text><text x="40" y="142" class="s">metabolomics</text>
+    <rect class="box" x="258" y="60" width="204" height="130" rx="10"/><circle class="c2" cx="282" cy="88" r="6"/>
+    <text x="296" y="93" class="h">Sensing</text><text x="278" y="124" class="s">Receptors, transporters,</text><text x="278" y="142" class="s">metabolic pathways</text>
+    <rect class="box" x="496" y="60" width="204" height="130" rx="10"/><circle class="c3" cx="520" cy="88" r="6"/>
+    <text x="534" y="93" class="h">Nucleus</text><text x="516" y="124" class="s">Transcription-factor</text><text x="516" y="142" class="s">activity (PBMC scRNA-seq)</text>
+    <rect class="box" x="734" y="60" width="206" height="130" rx="10"/><circle class="c4" cx="758" cy="88" r="6"/>
+    <text x="772" y="93" class="h">Targets</text><text x="754" y="124" class="s">Candidate host-directed</text><text x="754" y="142" class="s">therapy hypotheses</text>
+  </g>
+  <path class="ar" d="M224 125h32" marker-end="url(#m)"/><path class="ar" d="M462 125h32" marker-end="url(#m)"/><path class="ar" d="M700 125h32" marker-end="url(#m)"/>
+  <text x="20" y="230" class="s">Conceptual overview of an ongoing, self-directed project. Not a summary of results.</text>
+</svg>

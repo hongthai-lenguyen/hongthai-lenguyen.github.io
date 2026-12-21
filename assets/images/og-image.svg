@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="1200" height="630" fill="#0f1b2d"/>
+  <g stroke="#2c3a52" stroke-width="1.2">
+    <path d="M820 120L960 210L1080 140M960 210L900 360L1040 430L1110 300L960 210M900 360L780 300L820 120M1040 430L960 520"/>
+  </g>
+  <g><circle cx="820" cy="120" r="7" fill="#7fa8d6"/><circle cx="960" cy="210" r="9" fill="#5fbcb3"/><circle cx="1080" cy="140" r="6" fill="#80bb8d"/><circle cx="900" cy="360" r="8" fill="#5fbcb3"/><circle cx="1040" cy="430" r="7" fill="#d49aa6"/><circle cx="1110" cy="300" r="6" fill="#7fa8d6"/><circle cx="780" cy="300" r="5" fill="#80bb8d"/><circle cx="960" cy="520" r="6" fill="#7fa8d6"/></g>
+  <text x="80" y="250" font-size="76" fill="#e8ecf3" letter-spacing="-2">HongThai LeNguyen</text>
+  <text x="80" y="320" font-size="30" fill="#93a0b5" font-family="Arial, sans-serif">Bioinformatician · Computational Biologist · Researcher</text>
+  <text x="80" y="420" font-size="26" fill="#5fbcb3" font-family="Arial, sans-serif">Single-cell immunology of tuberculosis and CNS infection</text>
+  <rect x="80" y="470" width="60" height="3" fill="#5fbcb3"/>
+</svg>

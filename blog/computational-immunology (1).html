@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From clusters to mechanisms in tuberculosis immunology · HongThai LeNguyen</title>
+<meta name="description" content="Deconvolution, compartment comparisons and regulatory networks as tools for asking sharper immunological questions.">
+<meta name="author" content="HongThai LeNguyen">
+<link rel="canonical" href="https://hongthai-lenguyen.github.io/blog/computational-immunology.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From clusters to mechanisms in tuberculosis immunology · HongThai LeNguyen">
+<meta property="og:description" content="Deconvolution, compartment comparisons and regulatory networks as tools for asking sharper immunological questions.">
+<meta property="og:url" content="https://hongthai-lenguyen.github.io/blog/computational-immunology.html">
+<meta property="og:image" content="https://hongthai-lenguyen.github.io/assets/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3ecdc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e2233" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../assets/css/main.css"><link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/blog.css"><link rel="stylesheet" href="../assets/css/visuals.css"><link rel="stylesheet" href="../assets/css/enhance.css"><link rel="stylesheet" href="../assets/css/v6.css">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:author" content="HongThai LeNguyen">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../index.html" aria-label="HongThai LeNguyen, home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 6c6 4 6 16 12 20M22 6c-6 4-6 16-12 20"/><path d="M12 10h8M11 16h10M12 22h8" opacity=".55"/></svg><span>HongThai LeNguyen</span></a>
+    <nav id="site-nav" class="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../projects/index.html">Research</a><a href="../publications/index.html">Publications</a><a href="../blog/index.html" aria-current="page">Blog</a><a href="../index.html#contact">Contact</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article itemscope itemtype="https://schema.org/BlogPosting">
+<header class="article-head"><div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">Blog</a><span aria-hidden="true">/</span><span>Computational Immunology</span></nav>
+<span class="tag tag-domain d-infection">Computational Immunology</span>
+<h1 itemprop="headline" style="margin-top:14px">From clusters to mechanisms in tuberculosis immunology</h1>
+<p class="subtitle">Deconvolution, compartment comparisons and regulatory networks as tools for asking sharper immunological questions.</p>
+<p class="byline"><span>By <strong itemprop="author">HongThai LeNguyen</strong></span><time datetime="2026-12-21" itemprop="datePublished">21 December 2026</time><span>11 min read</span></p>
+</div></header>
+<div class="article-layout">
+<nav class="toc" aria-label="Table of contents"><p>Contents</p><ol><li><a href="#question">Start from the immunological question</a></li><li><a href="#deconvolution">Composition from bulk data: deconvolution</a></li><li><a href="#compartments">Comparing compartments without fooling yourself</a></li><li><a href="#regulons">From genes to regulators</a></li><li><a href="#integration">Toward multi-omics</a></li><li><a href="#references">References</a></li></ol></nav>
+<div class="prose" itemprop="articleBody">
+<h2 id="question">Start from the immunological question</h2>
+<p class="lede">A UMAP is a map, not a finding. The useful work begins when a cluster is tied to a question about how the host responds to <i>Mycobacterium tuberculosis</i>.</p>
+<p>In tuberculosis research three kinds of question come up again and again. How does the composition of immune cells change with disease? How do cells at the site of infection differ from those in blood? And which regulatory programmes drive the states that differ? Each question calls for a different analytical tool.</p><h2 id="deconvolution">Composition from bulk data: deconvolution</h2>
+<p>Large clinical cohorts are usually profiled with bulk RNA-seq, which is affordable and robust. Bulk data, however, mix the signals of many cell types. Reference-based deconvolution uses single-cell data to estimate the proportions behind that mixture [1].</p>
+<p>In its simplest form, the bulk expression vector <i>b</i> of a sample is modelled as a weighted sum of cell-type signatures in a matrix <i>S</i>:</p>
+<div class="equation" role="figure" aria-label="Equation 1: deconvolution model">
+<math display="block"><mrow><mi mathvariant="bold">b</mi><mo>&#x2248;</mo><mi mathvariant="bold">S</mi><mi mathvariant="bold">f</mi><mo>,</mo><mspace width="1em"/><msub><mi>f</mi><mi>k</mi></msub><mo>&#x2265;</mo><mn>0</mn></mrow></math>
+<span class="eq-num">(1)</span></div>
+<p>where <i>f</i> holds the cell-type fractions. Estimating <i>f</i> with non-negative least squares gives a transparent baseline:</p>
+<div class="equation" role="figure" aria-label="Equation 2: non-negative least squares">
+<math display="block"><mrow><mover accent="true"><mi mathvariant="bold">f</mi><mo>^</mo></mover><mo>=</mo><munder><mrow><mi>arg</mi><mo>&#x2061;</mo><mi>min</mi></mrow><mrow><mi mathvariant="bold">f</mi><mo>&#x2265;</mo><mn>0</mn></mrow></munder><msubsup><mrow><mo>&#x2016;</mo><mi mathvariant="bold">S</mi><mi mathvariant="bold">f</mi><mo>&#x2212;</mo><mi mathvariant="bold">b</mi><mo>&#x2016;</mo></mrow><mn>2</mn><mn>2</mn></msubsup></mrow></math>
+<span class="eq-num">(2)</span></div>
+<pre data-lang="Python"><code><span class="c"># Minimal NNLS deconvolution (illustrative baseline)</span>
+<span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> scipy.optimize <span class="k">import</span> nnls
+
+<span class="k">def</span> <span class="f">deconvolve</span>(S, B):
+    <span class="s">"""S: genes x cell types signature matrix; B: genes x samples bulk matrix."""</span>
+    F <span class="o">=</span> np.<span class="f">vstack</span>([<span class="f">nnls</span>(S, B[:, j])[<span class="n">0</span>] <span class="k">for</span> j <span class="k">in</span> <span class="f">range</span>(B.shape[<span class="n">1</span>])])
+    <span class="k">return</span> F <span class="o">/</span> F.<span class="f">sum</span>(axis<span class="o">=</span><span class="n">1</span>, keepdims<span class="o">=</span><span class="k">True</span>)   <span class="c"># samples x cell types, rows sum to 1</span></code></pre>
+<p>The quality of the result depends far more on the reference than on the solver. The reference should come from the same tissue and, ideally, a comparable disease state, and its cell-type labels should be resolved only as finely as the bulk data can support.</p><h2 id="compartments">Comparing compartments without fooling yourself</h2>
+<p>Tuberculous meningitis invites comparisons between cerebrospinal fluid and blood. Two pitfalls are common.</p>
+<p>First, cell-type proportions are compositional: an increase in one population forces others to decrease. Differences in proportions should be tested with methods that respect this constraint, and interpreted with care.</p>
+<p>Second, differential expression between conditions should treat the patient, not the cell, as the unit of replication. Aggregating counts per patient and cell type into pseudobulk profiles, then using established bulk methods such as DESeq2, reduces false discoveries compared with treating each cell as independent [2, 3].</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Question</th><th scope="col">Unit of analysis</th><th scope="col">Typical approach</th></tr></thead>
+<tbody>
+<tr><td>Does composition differ?</td><td>Patient × cell type</td><td>Compositional or neighbourhood-based abundance testing</td></tr>
+<tr><td>Does expression differ?</td><td>Patient × cell type (pseudobulk)</td><td>Negative binomial models, e.g. DESeq2</td></tr>
+<tr><td>Which programmes drive a state?</td><td>Cells within a population</td><td>Regulon inference, e.g. SCENIC</td></tr>
+</tbody>
+<caption>Table 1. Matching the analysis to the immunological question.</caption>
+</table></div><h2 id="regulons">From genes to regulators</h2>
+<p>Differential expression lists what changes; regulatory network inference suggests why. SCENIC combines co-expression with transcription-factor motif enrichment to define regulons, sets of genes likely controlled by a given transcription factor, and then scores their activity in each cell [4].</p>
+<p>Regulon activity is useful for summarising states, but it remains a hypothesis. In infection immunology I treat a strongly active regulon as a lead to test, for example in a macrophage infection model, rather than as a conclusion.</p><h2 id="integration">Toward multi-omics</h2>
+<p>The next layer is to connect what immune cells experience systemically with how they respond. Integrating serum metabolomics with single-cell transcriptomics is one way to ask how the metabolic environment of active tuberculosis shapes transcriptional regulation. This is the focus of an ongoing project, described on the <a href="../projects/tb-metabolic-handshake.html">research page</a>.</p>
+<div class="callout"><strong>Take-away</strong>Choose the unit of analysis and the tool from the question, and treat computational mechanisms as hypotheses for the bench.</div>
+<h2 id="references">References</h2>
+<ol class="references"><li>Newman AM, Steen CB, Liu CL, et al. Determining cell type abundance and expression from bulk tissues with digital cytometry. <i>Nature Biotechnology</i>. 2019. <a href="https://doi.org/10.1038/s41587-019-0114-2">doi:10.1038/s41587-019-0114-2</a></li><li>Squair JW, Gautier M, Kathe C, et al. Confronting false discoveries in single-cell differential expression. <i>Nature Communications</i>. 2021. <a href="https://doi.org/10.1038/s41467-021-25960-2">doi:10.1038/s41467-021-25960-2</a></li><li>Love MI, Huber W, Anders S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. <i>Genome Biology</i>. 2014. <a href="https://doi.org/10.1186/s13059-014-0550-8">doi:10.1186/s13059-014-0550-8</a></li><li>Aibar S, González-Blas CB, Moerman T, et al. SCENIC: single-cell regulatory network inference and clustering. <i>Nature Methods</i>. 2017. <a href="https://doi.org/10.1038/nmeth.4463">doi:10.1038/nmeth.4463</a></li></ol>
+</div>
+</div>
+</article>
+<div class="article-foot">
+<nav class="pager" aria-label="Article navigation"><a class="prev" href="single-cell-transcriptomics.html"><span class="dir">← Previous article</span>Single-cell RNA-seq of clinical samples starts before sequencing</a><a class="next" href="bioinformatics-workflows.html"><span class="dir">Next article →</span>Reproducible bioinformatics workflows for small research groups</a></nav>
+<section class="related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2><div class="grid grid-2"><article class="card card-hover"><a class="post-card" href="single-cell-transcriptomics.html"><span class="meta"><span class="tag tag-domain d-singlecell">Single-cell Genomics</span><span>12 min read</span></span><h3>Single-cell RNA-seq of clinical samples starts before sequencing</h3><p>Why sample handling, fixation and quality control decide what a single-cell study can show.</p></a></article><article class="card card-hover"><a class="post-card" href="bioinformatics-workflows.html"><span class="meta"><span class="tag tag-domain d-methods">Research Workflows</span><span>10 min read</span></span><h3>Reproducible bioinformatics workflows for small research groups</h3><p>Practical habits for analyses that another person, or your future self, can rerun.</p></a></article></div></section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p style="margin:0">© <span data-year>2026</span> HongThai LeNguyen · Ho Chi Minh City, Vietnam</p>
+    <nav aria-label="Footer">
+      <a href="../index.html#about">About</a>
+      <a href="../projects/index.html">Research</a>
+      <a href="../publications/index.html">Publications</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="https://orcid.org/0009-0009-2296-3506">ORCID</a>
+      <a href="https://github.com/hongthai-lenguyen">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<button class="icon-btn to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/interactions.js" defer></script>
+<script src="../assets/js/backgrounds.js" defer></script>
+</body>
+</html>

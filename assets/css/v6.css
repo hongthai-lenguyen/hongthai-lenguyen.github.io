@@ -1,0 +1,203 @@
+/* ==========================================================================
+   v6 · Layered depth palette, three programmes, bench-to-model, new figures
+   Light: warm parchment. Dark: Dracula-inspired navy. Five surface layers:
+   sunk < base < alt section < card < raised, each with its own tone.
+   ========================================================================== */
+:root {
+  --layer-alt: #ece3cf;          /* alternating section base */
+  --layer-raised: #fffcf4;       /* top of cards, popovers */
+  --edge-hi: rgba(255, 255, 255, .75);
+  --edge-lo: rgba(90, 70, 30, .10);
+  --sec-shadow: rgba(90, 70, 30, .16);
+  --grain: rgba(120, 90, 40, .035);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --layer-alt: #23283b; --layer-raised: #30364f;
+    --edge-hi: rgba(255, 255, 255, .07); --edge-lo: rgba(0, 0, 0, .35);
+    --sec-shadow: rgba(6, 7, 18, .55); --grain: rgba(255, 255, 255, .02);
+  }
+}
+:root[data-theme="dark"] {
+  --layer-alt: #23283b; --layer-raised: #30364f;
+  --edge-hi: rgba(255, 255, 255, .07); --edge-lo: rgba(0, 0, 0, .35);
+  --sec-shadow: rgba(6, 7, 18, .55); --grain: rgba(255, 255, 255, .02);
+}
+
+/* page base gets a soft vignette so the base itself is not flat */
+body { background:
+  radial-gradient(1200px 600px at 85% -10%, color-mix(in srgb, var(--purple) 7%, transparent), transparent 60%),
+  radial-gradient(900px 500px at -10% 30%, color-mix(in srgb, var(--teal) 6%, transparent), transparent 60%),
+  var(--bg); background-attachment: fixed; }
+
+/* ---------- section layers: alternate base tones, inner shadow at the seam ---------- */
+.themed { --sec: var(--bg);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--tint) 9%, transparent) 0%, transparent 45%, color-mix(in srgb, var(--tint) 5%, transparent) 100%),
+    var(--sec) !important;
+  box-shadow: inset 0 22px 28px -26px var(--sec-shadow), inset 0 -22px 28px -26px var(--sec-shadow); }
+#capabilities, #about, #integration, #publications, #education, #blog { --sec: var(--layer-alt); }
+.divider { background: linear-gradient(180deg, color-mix(in srgb, var(--from) 10%, var(--layer-alt)), color-mix(in srgb, var(--to) 10%, var(--bg))) !important; }
+#research { --tint: var(--purple); }
+#integration { --tint: var(--green); }
+
+/* ---------- surfaces: card = gradient + top highlight + layered shadow ---------- */
+.card, .case, .lab, .slider-viewport, .cap, .prog, .bsl-card, .matrix-wrap, .domain-panel {
+  background: linear-gradient(180deg, var(--layer-raised), var(--bg-elev)) !important;
+  border-color: var(--line) !important;
+  box-shadow: inset 0 1px 0 var(--edge-hi), inset 0 -1px 0 var(--edge-lo), var(--shadow) !important; }
+.card-hover:hover, .case:hover, .cap:hover, .prog:hover, .bsl-card:hover { box-shadow: inset 0 1px 0 var(--edge-hi), inset 0 -1px 0 var(--edge-lo), var(--shadow-hover) !important; }
+.glass { background: color-mix(in srgb, var(--layer-raised) 72%, transparent) !important; }
+.lab-side { background: color-mix(in srgb, var(--bg-sunk) 70%, var(--bg-elev)) !important; box-shadow: inset -1px 0 0 var(--line), inset 0 2px 8px -4px var(--sec-shadow); }
+.lab-figure { background: var(--bg-sunk); border-radius: 10px; padding: 8px; box-shadow: inset 0 1px 3px var(--edge-lo); }
+.tag { background: color-mix(in srgb, var(--bg-sunk) 80%, transparent); }
+.lab-tab[aria-selected="true"] { background: linear-gradient(180deg, var(--layer-raised), var(--bg-elev)); box-shadow: inset 0 1px 0 var(--edge-hi), var(--shadow); }
+.site-header { background: color-mix(in srgb, var(--bg) 82%, transparent) !important; }
+
+/* ---------- domains & status ---------- */
+.d-brain { --c: var(--d-brain); }
+.tag-domain.d-brain { background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--c); }
+.status-planned { color: var(--purple); background: color-mix(in srgb, var(--purple) 13%, transparent); }
+.domain-list a { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease-out); }
+.domain-list a:hover { background-size: 100% 1px; }
+
+/* ---------- three programmes ---------- */
+.prog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+@media (max-width: 980px) { .prog-grid { grid-template-columns: 1fr; } }
+.prog { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: var(--radius-lg); border: 1px solid var(--line); border-top: 3px solid var(--c) !important; overflow: hidden; isolation: isolate; transition: transform .35s var(--ease-out), box-shadow .35s; scroll-margin-top: calc(var(--header-h) + 24px); }
+.prog::before { content: ""; position: absolute; inset: -40% -40% auto auto; width: 260px; height: 260px; border-radius: 50%; z-index: -1; background: radial-gradient(circle, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%); transition: transform .6s var(--ease-out); }
+.prog:hover { transform: translateY(-6px); }
+.prog:hover::before { transform: scale(1.25); }
+.prog:target { outline: 2px solid color-mix(in srgb, var(--c) 60%, transparent); outline-offset: 4px; }
+.prog-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.prog-n { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+.prog-art { width: 84px; height: 84px; margin: 4px 0 2px; }
+.prog-art svg { width: 100%; height: 100%; overflow: visible; }
+.prog h3 { margin: 0; font-size: var(--fs-xl); line-height: 1.2; }
+.prog-setting { margin: 0; font-size: var(--fs-xs); color: var(--muted); font-family: var(--font-mono); line-height: 1.5; }
+.prog-q { margin: 4px 0 0; color: var(--ink-2); font-family: var(--font-serif); font-style: italic; font-size: 1.02rem; line-height: 1.5; }
+.prog-facts { margin: 6px 0 0; display: grid; gap: 10px; padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, var(--bg-sunk) 75%, transparent); box-shadow: inset 0 1px 3px var(--edge-lo); }
+.prog-facts dt { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+.prog-facts dd { margin: 2px 0 0; font-size: .9rem; color: var(--ink-2); }
+.prog-k { margin: 8px 0 0; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: .78rem; padding: 4px 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); color: var(--ink-2); background: color-mix(in srgb, var(--c) 8%, transparent); }
+.chip.ai { border-style: dashed; font-family: var(--font-mono); font-size: .72rem; }
+.prog-go { margin-top: auto; padding-top: 8px; color: var(--c); }
+.bsl { display: inline-block; font-family: var(--font-mono); font-size: .7rem; font-weight: 600; padding: 1px 6px; border-radius: 4px; }
+.bsl2 { color: var(--teal); background: color-mix(in srgb, var(--teal) 15%, transparent); }
+.bsl3 { color: var(--rose); background: color-mix(in srgb, var(--rose) 15%, transparent); }
+/* programme mini art */
+.pa-cell, .pa-brain, .pa-mother { fill: color-mix(in srgb, var(--c) 14%, transparent); stroke: var(--c); stroke-width: 1.6; }
+.pa-nuc { fill: color-mix(in srgb, var(--c) 45%, transparent); }
+.pa-tumour { fill: color-mix(in srgb, var(--c) 55%, transparent); animation: paPulse 3.6s ease-in-out infinite; transform-origin: 62px 62px; }
+.pa-embryo { fill: color-mix(in srgb, var(--c) 30%, var(--bg-elev)); stroke: var(--c); stroke-width: 1.2; animation: paPulse 4.2s ease-in-out infinite; transform-origin: 60px 60px; }
+.pa-bac { fill: var(--rose); animation: paDrift 5s ease-in-out infinite; animation-delay: calc(var(--i) * -1.6s); }
+.pa-t { fill: var(--teal); animation: paOrbit 6s ease-in-out infinite; animation-delay: calc(var(--i) * -2s); }
+.pa-reg { fill: var(--green); animation: paOrbit 7s ease-in-out infinite reverse; animation-delay: calc(var(--i) * -2s); }
+@keyframes paPulse { 50% { transform: scale(1.12); } }
+@keyframes paDrift { 50% { transform: translate(4px, -5px) rotate(12deg); } }
+@keyframes paOrbit { 50% { transform: translate(6px, 4px); } }
+
+/* ---------- toolkit matrix ---------- */
+.matrix-wrap { margin-top: 32px; padding: 22px; border-radius: var(--radius-lg); border: 1px solid var(--line); }
+.matrix-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; margin-bottom: 12px; }
+.matrix-head h3 { margin: 0; font-size: 1.2rem; }
+.matrix-head p { margin: 0; }
+.table-scroll { overflow-x: auto; }
+.matrix { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 520px; }
+.matrix th, .matrix td { padding: 10px 12px; text-align: center; border-bottom: 1px solid var(--line); transition: background-color .2s; }
+.matrix th[scope="row"], .matrix thead th:first-child { text-align: left; font-weight: 500; font-size: .92rem; color: var(--ink-2); }
+.matrix thead th { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 650; }
+.matrix thead th span { color: var(--c); }
+.matrix tbody tr:hover th, .matrix tbody tr:hover td, .matrix .col-hl { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.mx { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: middle; transition: transform .25s var(--ease-out); }
+.mx-done { background: var(--mxc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--mxc) 18%, transparent); }
+.mx-plan { border: 2px solid var(--mxc); }
+.mx-none { width: 6px; height: 6px; background: var(--line-strong); }
+td[data-p="m"] { --mxc: var(--blue); } td[data-p="b"] { --mxc: var(--purple); } td[data-p="p"] { --mxc: var(--amber); }
+.matrix tr:hover .mx-done, .matrix tr:hover .mx-plan { transform: scale(1.25); }
+.sub-head { margin: 48px 0 16px; font-size: 1.3rem; }
+
+/* ---------- bench to model ---------- */
+.loop-figure { max-width: 760px; margin: 0 auto 8px; }
+.loop-figure svg { width: 100%; height: auto; display: block; }
+.workflow-8 .workflow-steps { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+@media (max-width: 900px) { .workflow-8 .workflow-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 12px; } }
+@media (max-width: 520px) { .workflow-8 .workflow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.workflow-8 .side.loop { color: var(--purple); }
+.bsl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
+@media (max-width: 900px) { .bsl-grid { grid-template-columns: 1fr; } }
+.bsl-card { position: relative; padding: 22px; border-radius: var(--radius-lg); border: 1px solid var(--line); border-left: 3px solid var(--c) !important; transition: transform .3s var(--ease-out); }
+.bsl-card:hover { transform: translateY(-4px); }
+.bsl-card h3 { margin: 10px 0 6px; font-size: 1.15rem; }
+.bsl-card p { margin: 0 0 8px; color: var(--ink-2); font-size: .94rem; }
+.bsl-badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: .8rem; font-weight: 700; letter-spacing: .08em; color: var(--c); padding: 4px 10px; border-radius: 6px; background: color-mix(in srgb, var(--c) 14%, transparent); }
+.bsl-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 0 var(--c); animation: bslPing 2.4s ease-out infinite; }
+@keyframes bslPing { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+
+/* loop scene */
+.sc-loop { fill: none; stroke: var(--line-strong); stroke-width: 2; }
+.sc-loop-flow { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 4 14; animation: loopDash 3s linear infinite; opacity: .7; }
+@keyframes loopDash { to { stroke-dashoffset: -72; } }
+.sc-loopnode .sc-ln { stroke-width: 2; }
+.sc-loopnode.wet .sc-ln { fill: color-mix(in srgb, var(--green) 18%, var(--bg-elev)); stroke: var(--green); }
+.sc-loopnode.dry .sc-ln { fill: color-mix(in srgb, var(--blue) 18%, var(--bg-elev)); stroke: var(--blue); }
+.sc-loopnode { animation: nodeGlow 9s ease-in-out infinite; animation-delay: calc(var(--i) * 1.28s); transform-box: fill-box; transform-origin: center; }
+@keyframes nodeGlow { 0%, 12%, 100% { opacity: .75; } 5% { opacity: 1; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 60%, transparent)); } }
+.sc-lane { font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; font-weight: 600; }
+.sc-lane.wet { fill: var(--green); } .sc-lane.dry { fill: var(--blue); } .sc-lane.loop { fill: var(--purple); }
+.sc-token { fill: var(--amber); filter: drop-shadow(0 0 6px var(--amber)); }
+.sc-token.b { fill: var(--purple); filter: drop-shadow(0 0 6px var(--purple)); }
+
+/* integrate scene */
+.sc-layer-bg { fill: color-mix(in srgb, var(--c) 10%, var(--bg-elev)); stroke: color-mix(in srgb, var(--c) 55%, transparent); }
+.sc-om { fill: var(--c); opacity: .3; animation: omBlink 2.8s ease-in-out infinite; animation-delay: calc(var(--j) * .17s); }
+@keyframes omBlink { 50% { opacity: .95; } }
+.sc-layer { animation: layerIn 1s var(--ease-out) both; animation-delay: calc(var(--i) * .15s); }
+@keyframes layerIn { from { opacity: 0; transform: translateX(-16px); } }
+.sc-feed { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 7; animation: loopDash 2.2s linear infinite; opacity: .7; }
+.sc-edge { stroke: var(--line-strong); stroke-width: 1; animation: edgeFire 3s ease-in-out infinite; animation-delay: calc(var(--i) * .3s); }
+@keyframes edgeFire { 50% { stroke: var(--purple); stroke-width: 1.6; } }
+.sc-node { fill: var(--bg-elev); stroke: var(--purple); stroke-width: 2; animation: nodeFire 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * .12s); }
+@keyframes nodeFire { 50% { fill: color-mix(in srgb, var(--purple) 45%, var(--bg-elev)); } }
+.sc-latent-ring { fill: color-mix(in srgb, var(--purple) 6%, transparent); stroke: color-mix(in srgb, var(--purple) 50%, transparent); stroke-dasharray: 3 5; animation: spin 30s linear infinite; transform-origin: 410px 180px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.sc-lat.a { fill: var(--teal); } .sc-lat.b { fill: var(--rose); }
+.sc-lat { animation: latJit 3.2s ease-in-out infinite; animation-delay: calc(var(--j) * -.4s); }
+@keyframes latJit { 50% { transform: translate(2px, -2px); } }
+.sc-forecast { fill: none; stroke: var(--amber); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: 220; animation: drawF 6s var(--ease-out) infinite; }
+@keyframes drawF { 0% { stroke-dashoffset: 220; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.sc-forecast-dot { fill: var(--amber); animation: paPulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+/* ---------- omics lab: new figures ---------- */
+.sp-hex { stroke: var(--bg-sunk); stroke-width: 1.2; transition: fill .45s ease; cursor: crosshair; fill: var(--n); }
+[data-mode="tcell"] .sp-hex { fill: color-mix(in srgb, var(--teal) calc(var(--t) * 100%), var(--bg-elev)); }
+[data-mode="myeloid"] .sp-hex { fill: color-mix(in srgb, var(--amber) calc(var(--m) * 100%), var(--bg-elev)); }
+.sp-hex:hover { stroke: var(--ink); stroke-width: 2; }
+.lab-panel.is-shown .sp-hex { animation: pop .6s var(--ease-out) both; animation-delay: calc(var(--d, 0) * 1.5ms); }
+.tc-dot { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.2); transition: opacity .4s ease, transform .55s var(--ease-out); cursor: crosshair; pointer-events: none; }
+.tc-blood { fill: color-mix(in srgb, var(--blue) 55%, transparent); }
+.tc-csf { fill: color-mix(in srgb, var(--teal) 55%, transparent); }
+.tc-tumour { fill: color-mix(in srgb, var(--purple) 55%, transparent); }
+.tc-dot.shared { stroke: var(--amber); stroke-width: 2.4; }
+[data-comp="blood"] .tc-blood, [data-comp="csf"] .tc-csf, [data-comp="tumour"] .tc-tumour { opacity: 1; transform: scale(1); pointer-events: auto; }
+.fx-cell { fill: color-mix(in srgb, var(--purple) calc(var(--v) * 100%), var(--bg-elev)); stroke: var(--line); cursor: crosshair; transition: transform .25s; transform-box: fill-box; transform-origin: center; }
+.fx-cell:hover { transform: scale(1.06); stroke: var(--ink); }
+.lab-panel.is-shown .fx-cell { animation: pop .6s var(--ease-out) both; animation-delay: calc(var(--d, 0) * 25ms); }
+.lg-line { fill: none; stroke-width: 2; opacity: .75; transition: opacity .2s, stroke-width .2s; cursor: crosshair; }
+.lg-line.adapt, .lg-key.adapt { stroke: var(--rose); fill: var(--rose); }
+.lg-line.stable, .lg-key.stable { stroke: var(--teal); fill: var(--teal); }
+.lg-key { stroke: none !important; }
+.lg-line.adapt { fill: none; } .lg-line.stable { fill: none; }
+.lg-line:hover { opacity: 1; stroke-width: 3.4; }
+.lg-window { fill: color-mix(in srgb, var(--amber) 12%, transparent); stroke: color-mix(in srgb, var(--amber) 60%, transparent); stroke-dasharray: 4 4; transition: width .45s var(--ease-out); pointer-events: none; }
+.lg-roc { fill: color-mix(in srgb, var(--purple) 14%, transparent); stroke: var(--purple); stroke-width: 2.4; transition: d .5s var(--ease-out); }
+.lab-panel.is-shown .lg-line { stroke-dasharray: 600; animation: drawL 1.4s var(--ease-out) both; }
+@keyframes drawL { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-tumour, .pa-embryo, .pa-bac, .pa-t, .pa-reg, .sc-loop-flow, .sc-loopnode, .sc-om, .sc-layer, .sc-feed, .sc-edge, .sc-node, .sc-latent-ring, .sc-lat, .sc-forecast, .sc-forecast-dot, .bsl-badge::before { animation: none !important; }
+  .sc-forecast { stroke-dashoffset: 0; }
+  .sc-token { display: none; }
+}
