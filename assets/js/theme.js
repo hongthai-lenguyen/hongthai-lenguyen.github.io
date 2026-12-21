@@ -7,6 +7,15 @@
   var saved = null;
   try { saved = localStorage.getItem('theme'); } catch (e) {}
   if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  // Motion: on by default; the visitor can switch it off with the header button (remembered).
+  var motion = null;
+  try { motion = localStorage.getItem('motion'); } catch (e) {}
+  root.setAttribute('data-motion', motion === 'reduced' ? 'reduced' : 'full');
+  window.__toggleMotion = function () {
+    var next = root.getAttribute('data-motion') === 'reduced' ? 'full' : 'reduced';
+    try { localStorage.setItem('motion', next); } catch (e) {}
+    location.reload();
+  };
 
   function current() {
     var t = root.getAttribute('data-theme');
@@ -28,6 +37,13 @@
     document.querySelectorAll('.theme-toggle').forEach(function (b) {
       b.setAttribute('aria-pressed', String(current() === 'dark'));
       b.addEventListener('click', window.__toggleTheme);
+    });
+    document.querySelectorAll('.motion-toggle').forEach(function (b) {
+      var off = root.getAttribute('data-motion') === 'reduced';
+      b.setAttribute('aria-pressed', String(off));
+      b.setAttribute('aria-label', off ? 'Turn animations on' : 'Pause animations');
+      b.title = off ? 'Turn animations on' : 'Pause animations';
+      b.addEventListener('click', window.__toggleMotion);
     });
   });
 })();

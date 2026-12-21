@@ -87,3 +87,15 @@ python3 -m http.server 8000
 See `../Documentation/DEPLOYMENT_GUIDE.md`. In short: push the contents of this folder to a repository named `<github-username>.github.io` and enable GitHub Pages from the `main` branch, root folder.
 
 Saving files on Google Drive does not publish them. The live site changes only when you push to GitHub.
+
+## Fixing file names like `index (1).html`
+
+If files are uploaded twice, browsers and Drive add " (1)" to the name and GitHub Pages then shows a 404.
+
+- **Automatic:** `.github/workflows/fix-filenames.yml` runs on every push to `main`, renames such files, commits and pushes the fix. It needs **Settings → Actions → General → Workflow permissions → Read and write**.
+- **By hand, Git Bash / macOS / Linux:** `bash scripts/fix-filenames.sh` (add `--check` to only report), then `git commit -m "Fix file names"` and `git push`.
+- **By hand, PowerShell:** `powershell -ExecutionPolicy Bypass -File scripts\fix-filenames.ps1` (add `-Check` to only report), then commit and push.
+
+## Animations
+
+Motion is on by default. The pause/play button in the header lets a visitor switch animations off; the choice is remembered in the browser.

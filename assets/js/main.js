@@ -1,6 +1,6 @@
 /* main.js — navigation, scroll progress, active section, back-to-top, reveal-on-scroll. */
 (function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = document.documentElement.getAttribute('data-motion') === 'reduced';
 
   document.addEventListener('DOMContentLoaded', function () {
     var header = document.querySelector('.site-header');

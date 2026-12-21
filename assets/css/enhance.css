@@ -126,11 +126,11 @@
 @keyframes wellfill { 0%, 36% { fill: var(--bg-elev); } 46%, 90% { fill: color-mix(in srgb, var(--teal) 35%, var(--bg-elev)); } 100% { fill: var(--bg-elev); } }
 .sc-tube { fill: color-mix(in srgb, var(--bg-elev) 80%, transparent); stroke: var(--line-strong); stroke-width: 1.4; }
 
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track, .workflow-steps::after, .typer .cursor, .vo-dot, .um-dot { animation: none !important; }
-  .hero h1 .line > span { transform: none; transition: none; }
-  .sc-flow-cell, .sc-flow-bead, .sc-gem-g, .sc-pipette, .sc-pdrop, .sc-well { animation: none !important; }
-}
+/* reduced motion: visitor switched animations off (header button) */
+:root[data-motion="reduced"] .marquee-track, :root[data-motion="reduced"] .workflow-steps::after, :root[data-motion="reduced"] .typer .cursor, :root[data-motion="reduced"] .vo-dot, :root[data-motion="reduced"] .um-dot { animation: none !important; }
+:root[data-motion="reduced"] .hero h1 .line > span { transform: none; transition: none; }
+:root[data-motion="reduced"] .sc-flow-cell, :root[data-motion="reduced"] .sc-flow-bead, :root[data-motion="reduced"] .sc-gem-g, :root[data-motion="reduced"] .sc-pipette, :root[data-motion="reduced"] .sc-pdrop, :root[data-motion="reduced"] .sc-well { animation: none !important; }
+
 
 /* ==========================================================================
    Section themes, animated backgrounds, colour-transition dividers, rail
@@ -202,7 +202,7 @@
 .cap .go::after { content: "→"; transition: transform .3s var(--ease-out); }
 .cap:hover .go::after { transform: translateX(5px); }
 
-@media (prefers-reduced-motion: reduce) {
-  .divider .w1, .divider .w2, .divider .beam::after, .next-link .arr svg { animation: none !important; }
-}
+/* reduced motion: visitor switched animations off (header button) */
+:root[data-motion="reduced"] .divider .w1, :root[data-motion="reduced"] .divider .w2, :root[data-motion="reduced"] .divider .beam::after, :root[data-motion="reduced"] .next-link .arr svg { animation: none !important; }
+
 @media print { .sec-bg, .divider, .rail { display: none !important; } }

@@ -3,7 +3,7 @@
    as the first child of a positioned section. Canvases pause off screen and
    draw a single still frame when the visitor prefers reduced motion. */
 (function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = document.documentElement.getAttribute('data-motion') === 'reduced';
   function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function pal() { return { teal: css('--teal'), blue: css('--blue'), green: css('--green'), rose: css('--rose'), amber: css('--amber'), muted: css('--muted'), line: css('--line-strong') }; }

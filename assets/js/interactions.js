@@ -1,7 +1,7 @@
 /* interactions.js — filters, workflow diagram, copy-to-clipboard, blog search, hero network.
    Every component degrades gracefully: without JS, all content stays visible. */
 (function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = document.documentElement.getAttribute('data-motion') === 'reduced';
 
   /* ---------- Generic filter groups ----------
      <div class="filters" data-filter-for="#list" data-filter-key="domain">

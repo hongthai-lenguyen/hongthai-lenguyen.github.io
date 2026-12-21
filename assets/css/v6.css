@@ -196,8 +196,26 @@ td[data-p="m"] { --mxc: var(--blue); } td[data-p="b"] { --mxc: var(--purple); } 
 .lab-panel.is-shown .lg-line { stroke-dasharray: 600; animation: drawL 1.4s var(--ease-out) both; }
 @keyframes drawL { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
 
-@media (prefers-reduced-motion: reduce) {
-  .pa-tumour, .pa-embryo, .pa-bac, .pa-t, .pa-reg, .sc-loop-flow, .sc-loopnode, .sc-om, .sc-layer, .sc-feed, .sc-edge, .sc-node, .sc-latent-ring, .sc-lat, .sc-forecast, .sc-forecast-dot, .bsl-badge::before { animation: none !important; }
-  .sc-forecast { stroke-dashoffset: 0; }
-  .sc-token { display: none; }
-}
+/* reduced motion: visitor switched animations off (header button) */
+:root[data-motion="reduced"] .pa-tumour, :root[data-motion="reduced"] .pa-embryo, :root[data-motion="reduced"] .pa-bac, :root[data-motion="reduced"] .pa-t, :root[data-motion="reduced"] .pa-reg, :root[data-motion="reduced"] .sc-loop-flow, :root[data-motion="reduced"] .sc-loopnode, :root[data-motion="reduced"] .sc-om, :root[data-motion="reduced"] .sc-layer, :root[data-motion="reduced"] .sc-feed, :root[data-motion="reduced"] .sc-edge, :root[data-motion="reduced"] .sc-node, :root[data-motion="reduced"] .sc-latent-ring, :root[data-motion="reduced"] .sc-lat, :root[data-motion="reduced"] .sc-forecast, :root[data-motion="reduced"] .sc-forecast-dot, :root[data-motion="reduced"] .bsl-badge::before { animation: none !important; }
+:root[data-motion="reduced"] .sc-forecast { stroke-dashoffset: 0; }
+:root[data-motion="reduced"] .sc-token { display: none; }
+
+
+/* ---------- continuous motion: header motion toggle, hero ticker, living headings ---------- */
+.motion-toggle .i-play { display: none; }
+:root[data-motion="reduced"] .motion-toggle .i-play { display: block; }
+:root[data-motion="reduced"] .motion-toggle .i-pause { display: none; }
+.hero-ticker { margin: 0; padding: 14px 0; border-block: 1px solid var(--line); background: linear-gradient(90deg, color-mix(in srgb, var(--purple) 8%, var(--layer-alt)), color-mix(in srgb, var(--teal) 8%, var(--layer-alt)));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.hero-ticker .marquee-track { animation-duration: 60s; }
+.hero-ticker .marquee-track span { background: color-mix(in srgb, var(--layer-raised) 80%, transparent); }
+/* the accent line under each section title keeps flowing */
+.themed .section-head h2::after { width: 96px; background: linear-gradient(90deg, var(--tint), color-mix(in srgb, var(--tint) 20%, transparent), var(--tint)); background-size: 200% 100%; animation: flowLine 4s linear infinite; }
+@keyframes flowLine { to { background-position: -200% 0; } }
+/* hero name: slow shimmer */
+.hero h1 em { background: linear-gradient(100deg, var(--ink) 20%, var(--purple) 40%, var(--teal) 55%, var(--ink) 75%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 9s ease-in-out infinite; }
+@keyframes shimmer { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+/* programme numbers blink like a status light */
+.prog-n::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--c); vertical-align: middle; animation: bslPing 2.4s ease-out infinite; }
+:root[data-motion="reduced"] .themed .section-head h2::after, :root[data-motion="reduced"] .hero h1 em, :root[data-motion="reduced"] .prog-n::before { animation: none !important; }
