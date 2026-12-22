@@ -213,3 +213,12 @@ td[data-p="m"] { --mxc: var(--blue); } td[data-p="b"] { --mxc: var(--purple); } 
 /* programme numbers blink like a status light */
 .prog-n::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--c); vertical-align: middle; animation: bslPing 2.4s ease-out infinite; }
 :root[data-motion="reduced"] .themed .section-head h2::after, :root[data-motion="reduced"] .hero h1 em, :root[data-motion="reduced"] .prog-n::before { animation: none !important; }
+
+/* Ten header links: tighten them so they fit the 1160px container on desktop. */
+@media (min-width: 981px) {
+  .nav a { padding: 7px 8px; font-size: .86rem; }
+}
+@media (min-width: 981px) and (max-width: 1180px) {
+  .nav a { padding: 7px 6px; font-size: .82rem; }
+  .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
