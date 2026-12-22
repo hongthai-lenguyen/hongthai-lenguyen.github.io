@@ -57,28 +57,7 @@
 }
 
 /* ---------- 2. Dark tokens (system + manual) ---------- */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #1e2233;
-    --bg-elev: #282d42;
-    --bg-sunk: #191c2b;
-    --ink: #e4e2ee;
-    --ink-2: #c3c1d4;
-    --muted: #9a99b4;
-    --line: rgba(200, 196, 235, 0.10);
-    --line-strong: rgba(200, 196, 235, 0.20);
-    --glass: rgba(40, 45, 66, 0.74);
-    --blue: #8db4ea;
-    --teal: #84cfd6;
-    --green: #92d3a2;
-    --rose: #eba3c0;
-    --amber: #e6c98d;
-    --purple: #bba6ef;
-    --shadow: 0 1px 2px rgba(8, 9, 20, 0.35), 0 12px 32px -14px rgba(8, 9, 20, 0.75);
-    --shadow-hover: 0 2px 4px rgba(8, 9, 20, 0.4), 0 22px 44px -18px rgba(8, 9, 20, 0.9);
-    color-scheme: dark;
-  }
-}
+/* Dark tokens apply only when the visitor picks dark (light is the default). */
 :root[data-theme="dark"] {
   --bg: #1e2233;
   --bg-elev: #282d42;

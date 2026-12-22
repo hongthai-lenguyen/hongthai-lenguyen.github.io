@@ -11,13 +11,7 @@
   --sec-shadow: rgba(90, 70, 30, .16);
   --grain: rgba(120, 90, 40, .035);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --layer-alt: #23283b; --layer-raised: #30364f;
-    --edge-hi: rgba(255, 255, 255, .07); --edge-lo: rgba(0, 0, 0, .35);
-    --sec-shadow: rgba(6, 7, 18, .55); --grain: rgba(255, 255, 255, .02);
-  }
-}
+/* Dark tokens apply only when the visitor picks dark (light is the default). */
 :root[data-theme="dark"] {
   --layer-alt: #23283b; --layer-raised: #30364f;
   --edge-hi: rgba(255, 255, 255, .07); --edge-lo: rgba(0, 0, 0, .35);

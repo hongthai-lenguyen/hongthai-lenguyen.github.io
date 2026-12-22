@@ -1,12 +1,12 @@
 /* theme.js — load in <head> (no defer) so the saved theme applies before first paint.
-   Order of preference: saved manual choice > system preference. */
+   Light is the default; a saved manual choice (light or dark) wins. */
 (function () {
   var root = document.documentElement;
   root.classList.remove('no-js');
   root.classList.add('js');
   var saved = null;
   try { saved = localStorage.getItem('theme'); } catch (e) {}
-  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  root.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
   // Motion: on by default; the visitor can switch it off with the header button (remembered).
   var motion = null;
   try { motion = localStorage.getItem('motion'); } catch (e) {}
@@ -19,8 +19,7 @@
 
   function current() {
     var t = root.getAttribute('data-theme');
-    if (t) return t;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return t === 'dark' ? 'dark' : 'light';
   }
   window.__toggleTheme = function () {
     var next = current() === 'dark' ? 'light' : 'dark';
