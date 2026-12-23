@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
 <script src="../assets/js/theme.js"></script>
-<link rel="stylesheet" href="../assets/css/main.css"><link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/visuals.css"><link rel="stylesheet" href="../assets/css/enhance.css"><link rel="stylesheet" href="../assets/css/v6.css">
+<link rel="stylesheet" href="../assets/css/main.css"><link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/gallery.css"><link rel="stylesheet" href="../assets/css/visuals.css"><link rel="stylesheet" href="../assets/css/enhance.css"><link rel="stylesheet" href="../assets/css/v6.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -39,14 +39,16 @@
   </div>
 </header>
 <main id="main">
-<header class="page-head"><div class="container">
+<!-- PUBHEAD:START --><header class="page-head sub-hero"><canvas class="sec-bg" data-bg="dna" aria-hidden="true"></canvas><span class="sub-orb o1" aria-hidden="true"></span><span class="sub-orb o2" aria-hidden="true"></span><div class="container">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><span>Publications</span></nav>
-<h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Publications</h1>
-<p class="lead" style="max-width:64ch">Peer-reviewed articles are listed separately from preprints, which have not been peer reviewed. My name is underlined; my contribution to each paper is stated beneath it.</p>
-<p class="small muted"><a href="https://orcid.org/0009-0009-2296-3506">ORCID 0009-0009-2296-3506</a></p>
-</div></header>
+<p class="eyebrow">Publications</p>
+<h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Publication record</h1>
+<p class="lead" style="max-width:64ch">Peer-reviewed articles are listed separately from preprints, which have not been peer reviewed. My name is underlined, and my contribution to each paper is stated beneath it.</p>
+<ul class="sub-stats" aria-label="At a glance"><li><b>2</b><span>peer-reviewed articles</span></li><li><b>1</b><span>preprint</span></li><li><b>TB · single-cell · plant</b><span>topics</span></li></ul>
+<p class="sub-links"><a class="btn btn-ghost" href="https://orcid.org/0009-0009-2296-3506" target="_blank" rel="noopener">ORCID 0009-0009-2296-3506</a></p>
+</div></header><div class="sub-wave" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 C 240 0, 480 60, 720 30 S 1200 0, 1440 30 V60 H0Z"/></svg></div><!-- PUBHEAD:END -->
 
-<section class="container" style="padding:48px var(--gutter) 80px">
+<section class="container sub-section pubs-page">
   <div class="filters" role="group" aria-label="Filter by status" data-filter-for="#pubs" data-filter-key="status">
     <span class="label">Status</span>
     <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -120,6 +122,7 @@
     <p class="empty-state is-hidden">No publications match these filters.</p>
   </div>
 </section>
+<!-- INPREP:START --><section class="container sub-section" aria-labelledby="prep-title"><div class="sub-head"><h2 id="prep-title">In preparation</h2><p class="muted">Not yet submitted or published. Listed so the record is complete; results are shared after publication.</p></div><ul class="prep-list"><li class="prep-item"><span class="status status-drafting">Manuscript in preparation</span><h3>TB regulatory landscape: the metabolic handshake</h3><a class="btn-link" href="../projects/tb-metabolic-handshake.html">Project page →</a></li><li class="prep-item"><span class="status status-drafting">Manuscript in preparation</span><h3>Single-cell atlas of maternal immunity at day 8 of equine pregnancy</h3><a class="btn-link" href="../projects/equine-early-pregnancy.html">Project page →</a></li></ul></section><!-- INPREP:END -->
 
 </main>
 <footer class="site-footer">

@@ -15,7 +15,7 @@ Website/                      ← this folder is the root of the GitHub reposito
 │   │   ├── components.css    Buttons, tags, cards, case studies, timeline, publications …
 │   │   ├── blog.css          Blog index and article layout, code, equations, tables
 │   │   ├── visuals.css       Animated SVG scenes and the showcase slider
-│   │   ├── enhance.css       Kinetic type, spotlight cards, marquee, omics lab, wet-lab scene
+│   │   ├── enhance.css       Kinetic type, spotlight cards, marquee, wet-lab scene
 │   │   └── v6.css            Layered depth palette, programme cards, toolkit matrix, bench-to-model, figures D–G
 │   ├── js/
 │   │   ├── theme.js          Light/dark mode (loaded in <head>)
@@ -62,9 +62,9 @@ Equations use MathML (`<math display="block">…</math>`), which modern browsers
 
 The animated illustrations are inline SVG inside the HTML (search for `class="scene`). Their colours and motion live in `assets/css/visuals.css`. To change a slide's text, edit the `<div class="slide-copy">` block in `index.html`.
 
-### Omics lab
+### Expandable cards and scrolling
 
-The three interactive figures in the Omics lab section use simulated data and are labelled as such. Keep that label if you edit them, or replace the SVGs with exports of your own published figures.
+Detail that most visitors skip sits in `<details>` elements that open on click: the programme cards ("Samples, omics and models"), the project list, the About blocks and the responsibilities under each job. On desktop the home page settles on each section's heading as you scroll (`scroll-snap-type: y proximity` in `assets/css/gallery.css`); the pause button in the header also turns this off.
 
 ### Add a project
 
