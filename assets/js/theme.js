@@ -10,6 +10,10 @@
   // Motion: on by default; the visitor can switch it off with the header button (remembered).
   var motion = null;
   try { motion = localStorage.getItem('motion'); } catch (e) {}
+  // With no saved choice, respect the visitor's system setting for reduced motion.
+  if (motion !== 'reduced' && motion !== 'full') {
+    try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) motion = 'reduced'; } catch (e) {}
+  }
   root.setAttribute('data-motion', motion === 'reduced' ? 'reduced' : 'full');
   window.__toggleMotion = function () {
     var next = root.getAttribute('data-motion') === 'reduced' ? 'full' : 'reduced';

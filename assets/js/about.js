@@ -14,7 +14,8 @@
         if (focus) tabs[i].focus();
       }
       box.classList.add('tabs-ready');
-      select(0, false);
+      var start = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+      select(start < 0 ? 0 : start, false);
       box.querySelectorAll('.ab-next').forEach(function (b) {
         b.addEventListener('click', function () { select(parseInt(b.getAttribute('data-next'), 10) || 0, true); });
       });

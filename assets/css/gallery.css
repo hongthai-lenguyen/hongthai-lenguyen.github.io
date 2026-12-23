@@ -308,3 +308,21 @@ details > summary::-webkit-details-marker { display: none; }
 .ab-next:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .ab-panels:not(.x) .ab-panel:not([hidden]) ~ .ab-panel:not([hidden]) { margin-top: 18px; }
 @media (max-width: 560px) { .ab-arrow { display: none; } .ab-tab { padding: 8px 12px; } }
+
+/* Logos and icons: marks fill their tiles and stay legible */
+.hero-logos { gap: 10px; }
+.hero-logos a { height: 56px; padding: 7px 12px; }
+.hero-logos img { height: 40px; max-width: 150px; filter: none; opacity: 1; }
+.hero-logos li:has(img[src*="newcastle"]) img { height: 34px; }
+.hero-logos li:has(img[src*="hmri"]) img { height: 42px; }
+.hero-logos li:has(img[src*="khtn"]) img { height: 42px; max-width: 160px; }
+@media (max-width: 560px) { .hero-logos a { height: 48px; padding: 6px 10px; } .hero-logos img { height: 34px; max-width: 120px; } }
+.hero-meta svg, .profile-links svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.skill h3 svg { width: 26px; height: 26px; padding: 6px; box-sizing: content-box; border-radius: 10px; background: color-mix(in srgb, var(--accent) 12%, transparent); flex: 0 0 auto; }
+.contact-list a { grid-template-columns: 40px 1fr auto; }
+.contact-list svg { width: 24px; height: 24px; justify-self: center; }
+.act-icon { width: 56px; height: 56px; }
+.act-icon svg { width: 30px; height: 30px; }
+.prog-art { width: 96px; height: 96px; }
+.prog-collab svg { width: 18px; height: 18px; }
+.case .chev svg { width: 18px; height: 18px; }
